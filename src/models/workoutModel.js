@@ -29,6 +29,20 @@ function list(userId) {
     return database.executar(mysql.format(sql, [userId]));
 }
 
+function getMonthlyFrequency(userId, referenceYear, referenceMonth) {
+    var sql = `
+        SELECT trainedDays
+        FROM monthlyFrequency
+        WHERE userId = ?
+          AND referenceYear = ?
+          AND referenceMonth = ?;
+    `;
+
+    return database.executar(
+        mysql.format(sql, [userId, referenceYear, referenceMonth])
+    );
+}
+
 function update(userId, workoutId, name, muscleGroup, sets, date) {
     var sql = `
         UPDATE workout_note
@@ -53,6 +67,7 @@ function remove(userId, workoutId) {
 module.exports = {
     register,
     list,
+    getMonthlyFrequency,
     update,
     remove
 };

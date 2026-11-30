@@ -76,6 +76,34 @@ function list(req, res) {
         });
 }
 
+function getMonthlyFrequency(req, res) {
+    var userId = Number(req.params.userId);
+    var referenceYear = Number(req.query.year);
+    var referenceMonth = Number(req.query.month);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+        return res.status(400).json({ message: "Usuário inválido." });
+    }
+
+    if (!Number.isInteger(referenceYear) || referenceYear < 1000 || referenceYear > 9999 ||
+        !Number.isInteger(referenceMonth) || referenceMonth < 1 || referenceMonth > 12) {
+        return res.status(400).json({ message: "Informe um ano e um mês válidos." });
+    }
+
+    return workoutModel.getMonthlyFrequency(userId, referenceYear, referenceMonth)
+        .then(function (result) {
+            res.status(200).json({
+                trainedDays: result.length > 0 ? Number(result[0].trainedDays) : 0
+            });
+        })
+        .catch(function (error) {
+            console.error("Erro ao buscar frequência mensal:", error.code);
+            res.status(500).json({
+                message: "Não foi possível carregar a frequência mensal."
+            });
+        });
+}
+
 function update(req, res) {
     var userId = Number(req.params.userId);
     var workoutId = Number(req.params.workoutId);
@@ -181,6 +209,7 @@ function remove(req, res) {
 module.exports = {
     register,
     list,
+    getMonthlyFrequency,
     update,
     remove
 };

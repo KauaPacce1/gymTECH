@@ -40,3 +40,32 @@ integrando-os em um projeto com significado pessoal sobre um tema da minha escol
 - **Banco de dados:** MySQL
 - **Gráficos do painel:** Chart.js
 
+## Dados do painel
+
+Os exercícios ficam em `workout_note`. A view `monthlyFrequency` conta os dias
+distintos de treino por usuário, ano e mês, usando a data atual do MySQL.
+O KPI mensal consulta essa view pela API; calendário, volume e sequência
+continuam sendo calculados a partir dos exercícios.
+
+
+## 🚀 Como utilizar o site
+
+Com o Node.js instalado e o banco MySQL configurado, abra o terminal na pasta
+do projeto e siga os passos:
+
+1. Instale as dependências:
+
+   ```bash
+   npm i
+   ```
+
+2. Inicie o servidor:
+
+   ```bash
+   npm start
+   ```
+
+3. Abra no navegador o endereço exibido no terminal. Cadastre-se, faça login e
+   registre seus exercícios em **Meus treinos** para acompanhar os indicadores
+   no **Painel**.
+

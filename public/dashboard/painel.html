@@ -32,6 +32,7 @@
         <!-- CONTEÚDO PRINCIPAL-->
         <div class="content">
             <p id="errorMessage" class="erro" hidden>Não foi possível carregar os dados.</p>
+            <p id="monthlyErrorMessage" class="erro" hidden>Não foi possível carregar a frequência mensal.</p>
 
             <!-- HEADER -->
             <div class="topbar">
@@ -103,6 +104,7 @@
     const userId = sessionStorage.getItem('userId');
     const errorMessage = document.getElementById('errorMessage');
 
+    // Usa a data atual do computador do usuário.
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const todayText = formatDate(today);
@@ -139,6 +141,9 @@
     const calendarDays = document.getElementById('calendarDays');
     const calendarMonth = document.getElementById('calendarMonth');
     const monthlyStat = document.getElementById('monthlyStat');
+    const monthlyErrorMessage = document.getElementById('monthlyErrorMessage');
+
+    let monthlyRequestId = 0;
 
     let trainedDays = [];
 
@@ -179,7 +184,6 @@
         const daysInMonth = new Date(year, month, 0).getDate();
 
         calendarDays.innerHTML = '';
-        let totalTrainedDays = 0;
 
         // Deixa espaços até a coluna do primeiro dia da semana do mês.
         for (let i = 0; i < firstWeekday; i++) {
@@ -197,7 +201,6 @@
                 item.classList.add('calendar-future');
             } else if (trainedDays.includes(dateText)) {
                 item.classList.add('calendar-trained');
-                totalTrainedDays++;
             }
 
             if (dateText === todayText) {
@@ -207,11 +210,40 @@
             calendarDays.appendChild(item);
         }
 
-        monthlyStat.textContent = totalTrainedDays;
         calendarMonth.textContent = firstDay.toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'});
     }
 
-    monthSelect.addEventListener('change', showCalendar);
+    function loadMonthlyFrequency() {
+        const requestId = ++monthlyRequestId;
+        const parts = monthSelect.value.split('-');
+        monthlyStat.textContent = 'Carregando...';
+        monthlyErrorMessage.hidden = true;
+
+        return fetch('/workouts/' + userId + '/monthly-frequency?year=' + parts[0] + '&month=' + parts[1])
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Erro ao buscar frequência mensal');
+                }
+                return response.json();
+            })
+            .then(function (data) {
+                if (requestId === monthlyRequestId) {
+                    monthlyStat.textContent = data.trainedDays;
+                }
+            })
+            .catch(function (error) {
+                if (requestId === monthlyRequestId) {
+                    console.error(error);
+                    monthlyStat.textContent = '—';
+                    monthlyErrorMessage.hidden = false;
+                }
+            });
+    }
+
+    monthSelect.addEventListener('change', function () {
+        showCalendar();
+        loadMonthlyFrequency();
+    });
 
 
     // grafico volume semanal
@@ -227,7 +259,7 @@
                 data: [0, 0, 0, 0, 0, 0],
                 barThickness: 10,
                 borderRadius: 5,
-                backgroundColor: '#8b5cf6'
+                backgroundColor: '#ff0000'
             }]
         },
         options: {
@@ -269,8 +301,18 @@
             }
         }
 
+        const colorsByGroup = [];
+        for (let i = 0; i < setsByGroup.length; i++) {
+            if (setsByGroup[i] < 10 || setsByGroup[i] > 20) {
+                colorsByGroup.push('#ff0000');
+            } else {
+                colorsByGroup.push('#8b5cf6');
+            }
+        }
+
         weeklyStat.textContent = totalSets;
         weeklyVolumeChart.data.datasets[0].data = setsByGroup;
+        weeklyVolumeChart.data.datasets[0].backgroundColor = colorsByGroup;
         weeklyVolumeChart.update();
     }
 
@@ -302,6 +344,7 @@
 
         monthSelect.disabled = false;
         errorMessage.hidden = true;
+        loadMonthlyFrequency();
     }
 
     function loadWorkouts() {

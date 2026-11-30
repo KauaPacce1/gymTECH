@@ -1,5 +1,4 @@
 CREATE DATABASE gymTECH;
-
 USE gymTECH;
 
 CREATE TABLE user (
@@ -7,16 +6,6 @@ id INT PRIMARY KEY AUTO_INCREMENT,
 name VARCHAR(45) NOT NULL,
 email VARCHAR(100) NOT NULL UNIQUE,
 password VARCHAR(45) NOT NULL
-);
-
-CREATE TABLE monthly_frequency (
-id INT PRIMARY KEY AUTO_INCREMENT,
-frequency TINYINT NOT NULL,
-reference_month DATE NOT NULL,
-fk_user INT,
-CONSTRAINT ch_frequency CHECK(frequency BETWEEN 0 AND 31),
-CONSTRAINT uq_user_month UNIQUE (fk_user, reference_month),
-CONSTRAINT fk_user_frequency FOREIGN KEY (fk_user) REFERENCES user(id)
 );
 
 CREATE TABLE workout_note (
@@ -29,3 +18,17 @@ workout_date DATE NOT NULL,
 fk_user INT,
 CONSTRAINT fk_user_note FOREIGN KEY (fk_user) REFERENCES user(id)
 );
+
+-- View para calcular quantidade de dias que cada usuário treinou
+CREATE VIEW monthlyFrequency AS
+SELECT
+    fk_user AS userId,
+    YEAR(workout_date) AS referenceYear,
+    MONTH(workout_date) AS referenceMonth,
+    COUNT(DISTINCT workout_date) AS trainedDays
+FROM workout_note
+WHERE workout_date <= CURRENT_DATE()
+GROUP BY
+    fk_user,
+    YEAR(workout_date),
+    MONTH(workout_date);
