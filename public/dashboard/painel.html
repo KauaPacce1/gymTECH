@@ -57,7 +57,7 @@
                 </div>
                 <div class="card">
                     <strong id="streakStat" class="stat-value stat-blue">Carregando...</strong>
-                    <span class="muted small">de sequência</span>
+                    <span class="muted small">consecutivos de treino</span>
                 </div>
             </div>
 
@@ -84,7 +84,7 @@
 
                 <div class="card">
                     <div class="card-header">
-                        <h2>Volume da semana atual</h2>
+                        <h2>Volume da <strong class="stat-blue">semana atual</strong></h2>
                         <span class="muted small">séries por grupo muscular</span>
                     </div>
                     <p class="muted small">Faixa recomendada: 10 a 20 séries por semana.</p>
@@ -110,7 +110,6 @@
     today.setHours(0, 0, 0, 0);
     const todayText = formatDate(today);
 
-    // AAAA-MM-DD permite comparar as datas como texto, no mesmo formato da API.
     function formatDate(date) {
         const year = date.getFullYear();
 
@@ -186,7 +185,6 @@
 
         calendarDays.innerHTML = '';
 
-        // Deixa espaços até a coluna do primeiro dia da semana do mês.
         for (let i = 0; i < firstWeekday; i++) {
             calendarDays.appendChild(document.createElement('div'));
         }

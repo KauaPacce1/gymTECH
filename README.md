@@ -40,13 +40,6 @@ integrando-os em um projeto com significado pessoal sobre um tema da minha escol
 - **Banco de dados:** MySQL
 - **Gráficos do painel:** Chart.js
 
-## Dados do painel
-
-Os exercícios ficam em `workout_note`. A view `monthlyFrequency` conta os dias
-distintos de treino por usuário, ano e mês, usando a data atual do MySQL.
-O KPI mensal consulta essa view pela API; calendário, volume e sequência
-continuam sendo calculados a partir dos exercícios.
-
 
 ## 🚀 Como utilizar o site
 

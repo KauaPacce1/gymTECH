@@ -3,12 +3,12 @@ var router = express.Router();
 
 var workoutController = require("../controllers/workoutController");
 
-router.get("/:userId/monthly-frequency", function (req, res) {
-    workoutController.getMonthlyFrequency(req, res);
-});
-
 router.post("/:userId", function (req, res) {
     workoutController.register(req, res);
+});
+
+router.get("/:userId/monthly-frequency", function (req, res) {
+    workoutController.getMonthlyFrequency(req, res);
 });
 
 router.get("/:userId", function (req, res) {

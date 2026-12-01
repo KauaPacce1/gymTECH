@@ -20,7 +20,7 @@ CONSTRAINT fk_user_note FOREIGN KEY (fk_user) REFERENCES user(id)
 );
 
 -- View para calcular quantidade de dias que cada usuário treinou
-CREATE VIEW monthlyFrequency AS
+CREATE VIEW vw_monthly_frequency AS
 SELECT
     fk_user AS userId,
     YEAR(workout_date) AS referenceYear,

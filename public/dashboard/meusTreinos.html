@@ -152,7 +152,8 @@
                     card.className = "card workout-card";
 
                     var title = document.createElement("h3");
-                    title.textContent = currentDate;
+                    var dateParts = currentDate.split("-");
+                    title.textContent = dateParts[2] + "/" + dateParts[1] + "/" + dateParts[0];
 
                     list = document.createElement("ul");
                     list.className = "workout-list";

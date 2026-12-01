@@ -1,6 +1,7 @@
 var database = require("../database/config");
 var mysql = require("mysql2");
 
+// Registrar treino
 function register(userId, name, muscleGroup, sets, date) {
     var sql = `
         INSERT INTO workout_note
@@ -13,6 +14,7 @@ function register(userId, name, muscleGroup, sets, date) {
     );
 }
 
+// Listar historico de treinos
 function list(userId) {
     var sql = `
         SELECT
@@ -29,10 +31,11 @@ function list(userId) {
     return database.executar(mysql.format(sql, [userId]));
 }
 
+// Consulta a VIEW para obter a quantidade de dias treinados pelo usuário no mês selecionado.
 function getMonthlyFrequency(userId, referenceYear, referenceMonth) {
     var sql = `
         SELECT trainedDays
-        FROM monthlyFrequency
+        FROM vw_monthly_frequency
         WHERE userId = ?
           AND referenceYear = ?
           AND referenceMonth = ?;
@@ -43,6 +46,7 @@ function getMonthlyFrequency(userId, referenceYear, referenceMonth) {
     );
 }
 
+// Editar treino
 function update(userId, workoutId, name, muscleGroup, sets, date) {
     var sql = `
         UPDATE workout_note
@@ -55,6 +59,7 @@ function update(userId, workoutId, name, muscleGroup, sets, date) {
     );
 }
 
+// Remover treino
 function remove(userId, workoutId) {
     var sql = `
         DELETE FROM workout_note
